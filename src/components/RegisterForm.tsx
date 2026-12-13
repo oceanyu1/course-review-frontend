@@ -355,6 +355,18 @@ function RegisterForm() {
                                 </Alert>
                             )}
                             
+                            <p className="text-center text-sm text-muted-foreground">
+                                By registering, you agree to the{' '}
+                                <Link to="/terms-of-service" target="_blank" className="text-primary underline hover:text-primary/80">
+                                    Terms of Service
+                                </Link>
+                                {' '}and{' '}
+                                <Link to="/privacy-policy" target="_blank" className="text-primary underline hover:text-primary/80">
+                                    Privacy Policy
+                                </Link>
+                                .
+                            </p>
+
                             <Button type="submit" className="w-full" disabled={loading}>
                                 {loading ? 'Registering...' : 'Register'}
                             </Button>

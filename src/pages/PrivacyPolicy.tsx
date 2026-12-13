@@ -33,8 +33,21 @@ const policySections = [
         ],
     },
     {
+        title: "Anonymous Reviews",
+        description: "When you post a review anonymously, your name, program, and year are not shown to other users.",
+        points: ["The review is still linked to your account in our database, so we can let you edit or delete it and respond to abuse or legal requests."],
+    },
+    {
+        title: "Browser Storage",
+        description: "We use your browser's local storage to keep the Site working.",
+        points: [
+            "Your sign-in token and basic account details, which are removed when you log out",
+            "Your light or dark theme preference",
+        ],
+    },
+    {
         title: "Analytics",
-        description: "We use analytics services provided through our hosting platform and other tools to understand how the Site is used and to improve performance.",
+        description: "We use Vercel Analytics to understand how the Site is used and to improve performance.",
         points: [
             "Analytics data may be collected in aggregate form.",
             "This may include technical information such as page visits, browser type, and usage patterns.",
@@ -44,19 +57,33 @@ const policySections = [
         title: "Sharing of Information",
         description: "We do not sell personal information.",
         points: [
-            "With service providers necessary to operate the Site",
+            "With service providers necessary to operate the Site, including Render (backend hosting) and Vercel (website hosting and analytics)",
             "When required by law",
             "To protect the security and integrity of the Site",
         ],
+    },
+    {
+        title: "Where Information Is Stored",
+        description: "Our service providers may store or process your information outside Canada, including in the United States.",
+        points: ["Information stored in another country may be accessible to courts, law enforcement, and authorities there under that country's laws."],
     },
     {
         title: "Data Security",
         description: "We take reasonable measures to protect user information, but no method of storage or transmission is completely secure.",
     },
     {
-        title: "Account Deletion",
-        description: "Users may request deletion of their account and associated personal information by contacting us.",
-        points: ["Some content may be retained where necessary for legal, security, or operational purposes."],
+        title: "Data Retention and Account Deletion",
+        description: "We keep your account information and reviews until you delete them or your account.",
+        points: [
+            "You can delete your account at any time using the Delete Account button on your profile page, or by contacting us.",
+            "Deleting your account also deletes your reviews, including anonymous ones.",
+            "Copies may remain for a limited time in backups and server logs.",
+            "Some content may be retained where necessary for legal, security, or operational purposes.",
+        ],
+    },
+    {
+        title: "Accessing or Correcting Your Information",
+        description: "You can ask for a copy of the personal information we hold about you, or ask us to correct it, by contacting us at the email below.",
     },
     {
         title: "Children's Privacy",
@@ -75,7 +102,7 @@ function PrivacyPolicy() {
                 <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
                     <span className="rounded-full border bg-background px-3 py-1">RavensRate</span>
                     <span>Privacy Policy</span>
-                    <span>Last updated: June 5, 2026</span>
+                    <span>Last updated: December 13, 2026</span>
                 </div>
                 <div className="space-y-4">
                     <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Privacy Policy</h1>
@@ -93,7 +120,7 @@ function PrivacyPolicy() {
                     <CardHeader>
                         <CardTitle>Introduction</CardTitle>
                         <CardDescription>
-                            The policy below reflects the same terms described in the markdown version, presented as a readable site page.
+                            What we collect, why we collect it, and the choices you have.
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-3 text-sm leading-6 text-muted-foreground">

@@ -160,8 +160,8 @@ function Home() {
             <section className="py-12 bg-muted">
                 <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
                     <div>
-                        <h3 className="text-xl font-semibold mb-2">Verified Reviews</h3>
-                        <p className="text-muted-foreground text-sm">Every review is from real Carleton students who took the course.</p>
+                        <h3 className="text-xl font-semibold mb-2">Community Reviews</h3>
+                        <p className="text-muted-foreground text-sm">Course feedback shared by the community to help Carleton students choose classes.</p>
                     </div>
                     <div>
                         <h3 className="text-xl font-semibold mb-2">Smart Filters</h3>
@@ -177,7 +177,7 @@ function Home() {
                 <div className="space-y-6 pt-6" ref={courseListRef}>
                     <h1 className="text-4xl font-bold tracking-tight text-center mt-12">Browse Courses</h1>
                     <p className="text-center max-w-3xl mx-auto text-gray-600 dark:text-gray-300 mb-8">
-                        Search, compare, and explore every course at Carleton. See ratings and feedback from students who've actually taken the class — so you can plan your semester with confidence.
+                        Search, compare, and explore every course at Carleton. See ratings and feedback shared by the community — so you can plan your semester with confidence.
                     </p>
 
                     {/* Search, Department, and Sort Controls */}

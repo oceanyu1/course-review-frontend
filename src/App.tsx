@@ -36,7 +36,9 @@ function App() {
         </main>
       </AuthProvider>
       <footer className="py-8 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} Carleton Course Reviews. Built by Students, for Students.
+        © {new Date().getFullYear()} RavensRate. Built by Students, for Students.
+        <br />
+        Not affiliated with, endorsed by, or operated by Carleton University.
         <br />
         <span className="mt-1 inline-block">
           <Link to="/privacy-policy" className="text-primary hover:text-primary/80 transition-colors underline">
