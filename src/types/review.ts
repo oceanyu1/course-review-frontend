@@ -7,7 +7,7 @@ export interface Review {
     datePosted: string;
     lastEdited: string | null;
     writtenBy: {
-        id: string;
+        id: string | null; // null on anonymous reviews, unless you wrote it
         email: string | null;
         name: string;
         program: string;
