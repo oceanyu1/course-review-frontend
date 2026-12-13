@@ -78,6 +78,7 @@ const policySections = [
             "You can delete your account at any time using the Delete Account button on your profile page, or by contacting us.",
             "Deleting your account also deletes your reviews, including anonymous ones.",
             "Copies may remain for a limited time in backups and server logs.",
+            "If we remove a review for violating our Terms, we keep a private record of it, including the author's name and email and the reason, even if the account is later deleted.",
             "Some content may be retained where necessary for legal, security, or operational purposes.",
         ],
     },

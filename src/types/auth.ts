@@ -1,3 +1,5 @@
+export type Role = "USER" | "ADMIN";
+
 export interface JwtResponse {
     id: string;
     token: string;
@@ -5,6 +7,7 @@ export interface JwtResponse {
     name: string;
     program: string;
     year: number;
+    role: Role;
 }
 
 export interface LoginRequest {

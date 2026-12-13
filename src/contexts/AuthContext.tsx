@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { authService } from '../services/authService';
-import type { LoginRequest, RegisterRequest } from '../types/auth';
+import type { LoginRequest, RegisterRequest, Role } from '../types/auth';
 
 interface User {
     id: string;
@@ -9,6 +9,7 @@ interface User {
     name: string;
     program: string;
     year: number;
+    role?: Role; // missing for users who logged in before roles were added
 }
 
 interface AuthContextType {
@@ -61,6 +62,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             name: response.data.name,
             program: response.data.program,
             year: response.data.year,
+            role: response.data.role,
         };
         setToken(response.data.token);
         setUser(userData);
@@ -75,6 +77,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             name: response.data.name,
             program: response.data.program,
             year: response.data.year,
+            role: response.data.role,
         };
         setToken(response.data.token);
         setUser(userData);
