@@ -165,11 +165,11 @@ function Home() {
                     </div>
                     <div>
                         <h3 className="text-xl font-semibold mb-2">Smart Filters</h3>
-                        <p className="text-muted-foreground text-sm">Find courses by department, difficulty, or rating instantly.</p>
+                        <p className="text-muted-foreground text-sm">Filter by department, and sort by rating or course number.</p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-2">Data-Driven Insights</h3>
-                        <p className="text-muted-foreground text-sm">See average ratings, comments, and trends over semesters.</p>
+                        <h3 className="text-xl font-semibold mb-2">Ratings That Help</h3>
+                        <p className="text-muted-foreground text-sm">See average ratings, plus the difficulty and workload scores in each review.</p>
                     </div>
                 </div>
             </section>
