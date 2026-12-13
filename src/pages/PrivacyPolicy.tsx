@@ -25,6 +25,7 @@ const policySections = [
         description: "Collected information is used to operate RavensRate, support reviews, and keep the platform reliable.",
         points: [
             "Create and manage user accounts",
+            "Send account emails, such as email verification and password reset links",
             "Display course reviews and ratings",
             "Improve the Site and user experience",
             "Monitor site usage and performance",
@@ -57,7 +58,7 @@ const policySections = [
         title: "Sharing of Information",
         description: "We do not sell personal information.",
         points: [
-            "With service providers necessary to operate the Site, including Render (backend hosting) and Vercel (website hosting and analytics)",
+            "With service providers necessary to operate the Site, including Render (backend hosting), Vercel (website hosting and analytics), and Resend (sending email)",
             "When required by law",
             "To protect the security and integrity of the Site",
         ],

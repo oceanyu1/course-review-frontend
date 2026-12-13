@@ -120,7 +120,12 @@ function LoginForm() {
                                 name="password"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Password</FormLabel>
+                                        <div className="flex justify-between">
+                                            <FormLabel>Password</FormLabel>
+                                            <Link to="/forgot-password" className="text-sm text-primary hover:underline">
+                                                Forgot password?
+                                            </Link>
+                                        </div>
                                         <FormControl>
                                             <Input type="password" placeholder="••••••••" {...field} />
                                         </FormControl>

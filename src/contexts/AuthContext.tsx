@@ -1,16 +1,11 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
+import { isAxiosError } from 'axios';
 import { authService } from '../services/authService';
-import type { LoginRequest, RegisterRequest, Role } from '../types/auth';
+import type { CurrentUser, LoginRequest, RegisterRequest } from '../types/auth';
 
-interface User {
-    id: string;
-    email: string;
-    name: string;
-    program: string;
-    year: number;
-    role?: Role; // missing for users who logged in before roles were added
-}
+// Saved in the browser. Logins from before a field was added won't have it until refreshUser runs.
+type User = Omit<CurrentUser, 'role' | 'emailVerified'> & Partial<Pick<CurrentUser, 'role' | 'emailVerified'>>;
 
 interface AuthContextType {
     user: User | null;
@@ -20,6 +15,7 @@ interface AuthContextType {
     login: (credentials: LoginRequest) => Promise<void>;
     register: (credentials: RegisterRequest) => Promise<void>;
     logout: () => void;
+    refreshUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -28,6 +24,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const [user, setUser] = useState<User | null>(null);
     const [token, setToken] = useState<string | null>(null);
     const [isLoading, setIsLoading] = useState(true);
+
+    // Listed field by field so the token isn't saved twice
+    const saveUser = ({ id, email, name, program, year, role, emailVerified }: CurrentUser) => {
+        const userData: User = { id, email, name, program, year, role, emailVerified };
+        setUser(userData);
+        localStorage.setItem('user', JSON.stringify(userData));
+    };
+
+    // Picks up changes made elsewhere, such as verifying an email or becoming an admin
+    const refreshUser = async () => {
+        const currentToken = authService.getToken();
+        if (!currentToken) return;
+        try {
+            const response = await authService.getCurrentUser();
+            if (authService.getToken() === currentToken) saveUser(response.data);
+        } catch (err) {
+            // The login expired or was ended by a password reset
+            const rejected = isAxiosError(err) && err.response?.status === 403;
+            if (rejected && authService.getToken() === currentToken) logout();
+        }
+    };
 
     // Check for existing token on mount
     useEffect(() => {
@@ -38,6 +55,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             if (existingToken && storedUser) {
                 setToken(existingToken);
                 setUser(JSON.parse(storedUser));
+                refreshUser();
             }
             setIsLoading(false);
         };
@@ -56,32 +74,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const login = async (credentials: LoginRequest) => {
         const response = await authService.login(credentials);
-        const userData: User = {
-            id: response.data.id,
-            email: response.data.email,
-            name: response.data.name,
-            program: response.data.program,
-            year: response.data.year,
-            role: response.data.role,
-        };
         setToken(response.data.token);
-        setUser(userData);
-        localStorage.setItem('user', JSON.stringify(userData));
+        saveUser(response.data);
     };
 
     const register = async (credentials: RegisterRequest) => {
         const response = await authService.register(credentials);
-        const userData = {
-            id: response.data.id,
-            email: response.data.email,
-            name: response.data.name,
-            program: response.data.program,
-            year: response.data.year,
-            role: response.data.role,
-        };
         setToken(response.data.token);
-        setUser(userData);
-        localStorage.setItem('user', JSON.stringify(userData));
+        saveUser(response.data);
     };
 
     const logout = () => {
@@ -99,6 +99,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         login,
         register,
         logout,
+        refreshUser,
     };
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

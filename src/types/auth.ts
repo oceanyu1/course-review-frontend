@@ -1,13 +1,17 @@
 export type Role = "USER" | "ADMIN";
 
-export interface JwtResponse {
+export interface CurrentUser {
     id: string;
-    token: string;
     email: string;
     name: string;
     program: string;
     year: number;
     role: Role;
+    emailVerified: boolean;
+}
+
+export interface JwtResponse extends CurrentUser {
+    token: string;
 }
 
 export interface LoginRequest {

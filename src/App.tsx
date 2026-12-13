@@ -7,6 +7,10 @@ import Home from './pages/Home';
 import { AuthProvider } from './contexts/AuthContext';
 import Profile from './pages/Profile';
 import Admin from './pages/Admin';
+import VerifyEmail from './pages/VerifyEmail';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
+import VerifyEmailBanner from './components/VerifyEmailBanner';
 import CoursePage from './pages/CoursePage';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -24,6 +28,7 @@ function App() {
     <div className="min-h-screen bg-background text-foreground"> 
       <AuthProvider>
         <NavBar />
+        <VerifyEmailBanner />
         <main className="pb-4">
           <Routes>
             <Route path="/course/:courseId" element={<CoursePage />} />
@@ -31,6 +36,9 @@ function App() {
             <Route path="/register" element={<Register />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/admin" element={<Admin />} />
+            <Route path="/verify-email" element={<VerifyEmail />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />
             <Route path="/" element={<Home />} />
@@ -62,7 +70,8 @@ function App() {
           </a>
         </span>
       </footer>
-      <Analytics />
+      {/* Links from emails contain a secret token, so keep those page views out of analytics */}
+      <Analytics beforeSend={event => event.url.includes('token=') ? null : event} />
     </div>
   );
 }

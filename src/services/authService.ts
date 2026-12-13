@@ -1,5 +1,5 @@
 import api from "./api";
-import type { LoginRequest, RegisterRequest, JwtResponse } from "../types/auth";
+import type { CurrentUser, LoginRequest, RegisterRequest, JwtResponse } from "../types/auth";
 const TOKEN_KEY = 'token';
 
 export const authService = {
@@ -29,6 +29,26 @@ export const authService = {
 
     isLoggedIn: (): boolean => {
         return !!localStorage.getItem(TOKEN_KEY);
+    },
+
+    getCurrentUser: () => {
+        return api.get<CurrentUser>('/auth/me');
+    },
+
+    verifyEmail: (token: string) => {
+        return api.post<void>('/auth/verify-email', { token });
+    },
+
+    resendVerification: () => {
+        return api.post<void>('/auth/resend-verification');
+    },
+
+    forgotPassword: (email: string) => {
+        return api.post<void>('/auth/forgot-password', { email });
+    },
+
+    resetPassword: (token: string, password: string) => {
+        return api.post<void>('/auth/reset-password', { token, password });
     },
 
     deleteUser: async () => {
