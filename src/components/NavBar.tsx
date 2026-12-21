@@ -43,14 +43,14 @@ function NavBar() {
 
     return (
         <nav className="bg-background"> {/* Navbar container change border here*/ }
-            <div className="container mx-auto px-8 h-18 flex items-center justify-between">
+            <div className="container mx-auto px-4 sm:px-8 min-h-18 flex flex-wrap items-center justify-between">
                 {/* Logo/Brand */}
-                <Link to="/" className="text-2xl font-bold text-foreground hover:text-primary transition-colors">
+                <Link to="/" className="text-xl sm:text-2xl font-bold text-foreground hover:text-primary transition-colors">
                     RavensRate
                 </Link>
                 
                 {/* Navigation Links */}
-                <div className="flex items-center gap-6">
+                <div className="flex items-center gap-3 sm:gap-6">
                     {isAuthenticated ? (
                         <>
                             <Button
@@ -77,14 +77,14 @@ function NavBar() {
                                 Profile
                             </Link>
                             
-                            <div className="flex items-center gap-3 pl-4 border-l">
-                                <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-3 sm:pl-4 sm:border-l">
+                                <div className="hidden sm:flex items-center gap-2">
                                     <Avatar className="h-6 w-6">
                                         <AvatarFallback className="bg-primary text-primary-foreground text-xs">
                                             {user?.name ? getInitials(user.name) : 'U'}
                                         </AvatarFallback>
                                     </Avatar>
-                                    <span className="text-sm font-medium hidden sm:inline">
+                                    <span className="text-sm font-medium">
                                         {user?.name}
                                     </span>
                                 </div>
@@ -98,7 +98,7 @@ function NavBar() {
                             </div>
                         </>
                     ) : (
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-1 sm:gap-3">
                             <Button
                                 variant="ghost"
                                 size="icon"
