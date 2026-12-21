@@ -51,23 +51,13 @@ function App() {
         Not affiliated with, endorsed by, or operated by Carleton University.
         <br />
         <span className="mt-1 inline-block">
-          <Link to="/privacy-policy" className="text-primary hover:text-primary/80 transition-colors underline">
+          <Link to="/privacy-policy" className="hover:text-foreground transition-colors">
             Privacy Policy
           </Link>
           {' '}•{' '}
-          <Link to="/terms-of-service" className="text-primary hover:text-primary/80 transition-colors underline">
+          <Link to="/terms-of-service" className="hover:text-foreground transition-colors">
             Terms of Service
           </Link>
-          {' '}•{' '}
-          Created by{' '}
-          <a 
-            href="https://www.linkedin.com/in/oceanyu/" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="text-primary hover:text-primary/80 transition-colors underline"
-          >
-            Ocean Yu
-          </a>
         </span>
       </footer>
       {/* Links from emails contain a secret token, so keep those page views out of analytics */}
