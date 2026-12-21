@@ -1,4 +1,5 @@
 import { useAuth } from "../contexts/AuthContext";
+import Turnstile from "./Turnstile";
 import { useState } from "react";
 import * as z from "zod"
 import { useForm } from "react-hook-form"
@@ -176,16 +177,19 @@ function RegisterForm() {
     })
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
+    const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+    const [captchaKey, setCaptchaKey] = useState(0);
 
     const { register } = useAuth();
     const navigate = useNavigate();
 
     const handleRegister = async (values: z.infer<typeof registerSchema>) => {
+        if (!captchaToken) return;
         setLoading(true);
         setError(null);
 
         try {
-            await register(values);
+            await register({ ...values, captchaToken });
             console.log('Register success');
             navigate('/');
             // Redirect or update UI after successful login
@@ -222,6 +226,9 @@ function RegisterForm() {
             console.error('Register failed:', err);
         } finally {
             setLoading(false);
+            // The token has been used, so get a new one for the next try
+            setCaptchaToken(null);
+            setCaptchaKey(key => key + 1);
         }
     }
 
@@ -349,6 +356,8 @@ function RegisterForm() {
                                 )}
                             />
 
+                            <Turnstile key={captchaKey} onToken={setCaptchaToken} />
+
                             {error && (
                                 <Alert variant="destructive">
                                     <AlertDescription>{error}</AlertDescription>
@@ -367,7 +376,7 @@ function RegisterForm() {
                                 .
                             </p>
 
-                            <Button type="submit" className="w-full" disabled={loading}>
+                            <Button type="submit" className="w-full" disabled={loading || !captchaToken}>
                                 {loading ? 'Registering...' : 'Register'}
                             </Button>
 

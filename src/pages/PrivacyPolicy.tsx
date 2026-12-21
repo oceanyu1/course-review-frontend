@@ -55,10 +55,15 @@ const policySections = [
         ],
     },
     {
+        title: "Bot Protection",
+        description: "We use Cloudflare Turnstile on the sign-up and forgot password pages to check that visitors are not bots.",
+        points: ["Turnstile collects technical information, such as your IP address and browser details, and sends it to Cloudflare."],
+    },
+    {
         title: "Sharing of Information",
         description: "We do not sell personal information.",
         points: [
-            "With service providers necessary to operate the Site, including Render (backend hosting), Vercel (website hosting and analytics), and Resend (sending email)",
+            "With service providers necessary to operate the Site, including Render (backend hosting), Vercel (website hosting and analytics), Resend (sending email), and Cloudflare (blocking bots)",
             "When required by law",
             "To protect the security and integrity of the Site",
         ],
@@ -104,7 +109,7 @@ function PrivacyPolicy() {
                 <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
                     <span className="rounded-full border bg-background px-3 py-1">RavensRate</span>
                     <span>Privacy Policy</span>
-                    <span>Last updated: December 13, 2026</span>
+                    <span>Last updated: December 20, 2026</span>
                 </div>
                 <div className="space-y-4">
                     <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Privacy Policy</h1>

@@ -20,6 +20,7 @@ export interface LoginRequest {
 }
 
 export interface RegisterRequest {
+    captchaToken: string;
     email: string;
     password: string;
     name: string;

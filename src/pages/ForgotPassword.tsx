@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
 import AuthCard from "@/components/AuthCard";
+import Turnstile from "@/components/Turnstile";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,18 +15,24 @@ function ForgotPassword() {
     const [submitting, setSubmitting] = useState(false);
     const [sent, setSent] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+    const [captchaKey, setCaptchaKey] = useState(0);
 
     const handleSubmit = async (event: FormEvent) => {
         event.preventDefault();
+        if (!captchaToken) return;
         setSubmitting(true);
         setError(null);
         try {
-            await authService.forgotPassword(email.trim());
+            await authService.forgotPassword(email.trim(), captchaToken);
             setSent(true);
         } catch (err) {
             setError(getErrorMessage(err, "Something went wrong. Please try again."));
         } finally {
             setSubmitting(false);
+            // The token has been used, so get a new one for the next try
+            setCaptchaToken(null);
+            setCaptchaKey(key => key + 1);
         }
     };
 
@@ -60,12 +67,13 @@ function ForgotPassword() {
                         onChange={event => setEmail(event.target.value)}
                     />
                 </div>
+                <Turnstile key={captchaKey} onToken={setCaptchaToken} />
                 {error && (
                     <Alert variant="destructive">
                         <AlertDescription>{error}</AlertDescription>
                     </Alert>
                 )}
-                <Button type="submit" className="w-full" disabled={submitting}>
+                <Button type="submit" className="w-full" disabled={submitting || !captchaToken}>
                     {submitting ? "Sending..." : "Send link"}
                 </Button>
                 <p className="text-center text-sm">

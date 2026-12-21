@@ -43,8 +43,8 @@ export const authService = {
         return api.post<void>('/auth/resend-verification');
     },
 
-    forgotPassword: (email: string) => {
-        return api.post<void>('/auth/forgot-password', { email });
+    forgotPassword: (email: string, captchaToken: string) => {
+        return api.post<void>('/auth/forgot-password', { email, captchaToken });
     },
 
     resetPassword: (token: string, password: string) => {
