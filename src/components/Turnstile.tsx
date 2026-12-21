@@ -17,6 +17,8 @@ const TEST_SITE_KEY = "1x00000000000000000000AA";
 const siteKey: string | undefined =
     import.meta.env.TURNSTILE_SITE_KEY || (import.meta.env.DEV ? TEST_SITE_KEY : undefined);
 
+const MIN_FLEXIBLE_WIDTH = 300; // Cloudflare's wide box doesn't fit in less
+
 let scriptPromise: Promise<TurnstileApi> | null = null;
 
 const loadTurnstile = () => {
@@ -43,7 +45,7 @@ interface TurnstileProps {
 /** Cloudflare's "not a robot" box. Each token works once, so change its `key` to get a new one. */
 function Turnstile({ onToken }: TurnstileProps) {
     const container = useRef<HTMLDivElement>(null);
-    const [failed, setFailed] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         let widgetId: string | undefined;
@@ -55,27 +57,31 @@ function Turnstile({ onToken }: TurnstileProps) {
                 if (!siteKey) throw new Error("TURNSTILE_SITE_KEY is not set");
                 turnstile = await loadTurnstile();
                 if (cancelled || !container.current) return;
+                // A fraction of a pixel (common on zoomed screens) would cut off the box's right border
+                const width = Math.floor(container.current.getBoundingClientRect().width);
+                const fits = width >= MIN_FLEXIBLE_WIDTH;
+                if (fits) container.current.style.width = `${width}px`;
                 widgetId = turnstile.render(container.current, {
                     sitekey: siteKey,
-                    size: "flexible",
+                    size: fits ? "flexible" : "compact",
                     theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
                     // The token is sent with the request, so no hidden form field is needed
                     "response-field": false,
                     callback: (token: string) => {
-                        setFailed(false);
+                        setError(null);
                         onToken(token);
                     },
                     "expired-callback": () => onToken(null),
                     "error-callback": (code: string) => {
                         console.error("Turnstile error:", code);
                         onToken(null);
-                        setFailed(true);
+                        setError(`Cloudflare couldn't confirm you're human. Refresh the page to try again. If it keeps happening, try another browser or network. (Error ${code})`);
                         return true;
                     },
                 });
             } catch (err) {
                 console.error(err);
-                if (!cancelled) setFailed(true);
+                if (!cancelled) setError("The robot check couldn't load. Turn off any ad blocker for this page, then refresh.");
             }
         };
         start();
@@ -88,10 +94,10 @@ function Turnstile({ onToken }: TurnstileProps) {
 
     return (
         <div>
-            <div ref={container} />
-            {failed && (
+            <div ref={container} className="max-w-full" />
+            {error && (
                 <p role="alert" className="text-sm text-destructive">
-                    The robot check couldn't load. Turn off any ad blocker for this page, then refresh.
+                    {error}
                 </p>
             )}
         </div>
