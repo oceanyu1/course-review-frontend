@@ -15,7 +15,7 @@ const SCRIPT_URL = "https://challenges.cloudflare.com/turnstile/v0/api.js?render
 // Cloudflare's public test key, which accepts everyone. Only used by `npm run dev`.
 const TEST_SITE_KEY = "1x00000000000000000000AA";
 const siteKey: string | undefined =
-    import.meta.env.VITE_TURNSTILE_SITE_KEY || (import.meta.env.DEV ? TEST_SITE_KEY : undefined);
+    import.meta.env.TURNSTILE_SITE_KEY || (import.meta.env.DEV ? TEST_SITE_KEY : undefined);
 
 let scriptPromise: Promise<TurnstileApi> | null = null;
 
@@ -52,7 +52,7 @@ function Turnstile({ onToken }: TurnstileProps) {
 
         const start = async () => {
             try {
-                if (!siteKey) throw new Error("VITE_TURNSTILE_SITE_KEY is not set");
+                if (!siteKey) throw new Error("TURNSTILE_SITE_KEY is not set");
                 turnstile = await loadTurnstile();
                 if (cancelled || !container.current) return;
                 widgetId = turnstile.render(container.current, {
